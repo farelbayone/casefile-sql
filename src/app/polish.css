@@ -1,0 +1,74 @@
+/* Phase 7 — design system polish (loaded after globals.css) */
+:root{--u-cyan:#5fd8de;--u-text:#eaf1f6;--u-muted:#9bb0c0;--ring:0 0 0 3px rgba(95,216,222,.35);--ease:cubic-bezier(.2,.7,.2,1);--surface-hi:#16283a}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;line-height:1.5}
+::selection{background:#5fd8de55;color:#fff}
+*{scrollbar-width:thin;scrollbar-color:#2f4658 transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a4151;border-radius:10px;border:2px solid #0b141f}::-webkit-scrollbar-thumb:hover{background:#3b5a70}
+
+/* Accessibility */
+.skip-link{position:fixed;left:12px;top:-60px;z-index:100;background:#b4f0e9;color:#092027;padding:10px 14px;border-radius:6px;font-weight:700;text-decoration:none;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid var(--u-cyan);outline-offset:2px;border-radius:4px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--ring)}
+button,.side-link,.case-dossier,.metric-card{transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease)}
+button:not(:disabled):active{transform:translateY(1px)}
+
+/* Topbar & brand */
+.ultimate-topbar{background:rgba(11,19,30,.82);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 1px 0 #1b2d3d,0 10px 30px -18px #000}
+.brand-emblem{background:linear-gradient(145deg,#15414c,#0f2630);box-shadow:inset 0 0 0 1px #3d7480,0 0 22px -6px #5fd8de66}
+.brand-credit{display:block;margin-top:3px;font:italic 11px/1.2 Georgia,'Playfair Display',serif;color:#9fb8c5;letter-spacing:.2px}
+.brand-credit b{color:#d8ecef;font-weight:600}
+
+/* Sidebar */
+.side-link{position:relative;font-size:11px;color:#a8bccb}
+.side-link.active{background:linear-gradient(90deg,#17323f,#122431);box-shadow:inset 0 0 0 1px #2f5967}
+.side-link.active::before{content:"";position:absolute;left:-13px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--u-cyan)}
+.side-link:not(.active):hover{transform:translateX(2px)}
+.side-label{color:#7d93a5}
+
+/* Page heading with a quiet signature accent */
+.page-heading{position:relative;padding-bottom:22px;border-bottom:1px solid #1f3243}
+.page-heading::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:2px;background:linear-gradient(90deg,var(--u-cyan),transparent)}
+.page-heading h1{background:linear-gradient(180deg,#fff,#b9d3de);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-heading p{color:#a7b9c6}
+
+/* Surfaces */
+.surface-panel{box-shadow:0 1px 0 #ffffff08 inset,0 18px 40px -28px #000}
+.metric-card{background:linear-gradient(160deg,#132130,#0f1a26)}
+.metric-card:hover,.case-dossier:hover:not(:disabled){border-color:#4d8190;transform:translateY(-2px);box-shadow:0 14px 28px -18px #000}
+.metric-card>b{font-variant-numeric:tabular-nums}
+.case-dossier.selected{box-shadow:0 0 0 1px #5fd8de66,0 16px 30px -20px #5fd8de66}
+
+/* Buttons */
+.primary-button{background:linear-gradient(180deg,#c6f6f0,#9fe6de);border-color:#9fe6de;box-shadow:0 6px 18px -8px #5fd8de88}
+.primary-button:hover:not(:disabled){background:linear-gradient(180deg,#d9fbf6,#b4f0e9);transform:translateY(-1px)}
+.quiet-button:hover{background:#1a2d3e}
+.primary-button,.quiet-button,.danger-button{min-height:38px;font-size:11px}
+
+/* Forms */
+input,select,textarea{transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+input:focus,select:focus,textarea:focus{border-color:var(--u-cyan)!important}
+.academy-editor,.training-editor,.advanced-sql{font-size:12px}
+
+/* Tables */
+.data-table tbody tr:nth-child(even) td,.advanced-result tbody tr:nth-child(even) td{background:#0f1c29}
+.data-table td,.data-table th{padding:10px 12px}
+.data-table th{letter-spacing:.4px}
+
+/* Readability floor for dense mono labels */
+.muted-code,.output-foot,.history-row small,.pinned-preview,.metric-card>span{color:#8ea4b5}
+
+/* Watermark: footer plate, tiled overlay, fixed corner mark */
+.wm-tile{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='220'><text x='50%' y='50%' text-anchor='middle' transform='rotate(-24 170 110)' font-family='Georgia,serif' font-style='italic' font-size='17' fill='%23ffffff'>Farel Bayone Meijabar</text></svg>");background-repeat:repeat}
+.wm-corner{position:fixed;right:14px;bottom:12px;z-index:45;pointer-events:none;padding:6px 11px;border:1px solid #2c4a5a;border-radius:999px;background:rgba(11,19,30,.78);backdrop-filter:blur(8px);font:italic 12px Georgia,serif;color:#b9d2db;box-shadow:0 8px 24px -12px #000}
+.wm-corner b{font-weight:600;color:#e6f6f7}
+.wm-plate{margin:34px 0 0;padding:26px 0 30px;border-top:1px solid #233545;text-align:center}
+.wm-plate span{display:block;font:10px 'DM Mono',monospace;letter-spacing:2px;color:#7d93a5}
+.wm-plate strong{display:block;margin-top:8px;font:italic 600 22px/1.2 Georgia,'Playfair Display',serif;color:#e4f3f4;letter-spacing:.3px}
+.wm-plate strong::after{content:"";display:block;width:56px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--u-cyan),transparent)}
+.toast-message{bottom:58px}
+
+@media(max-width:760px){.wm-corner{right:8px;bottom:8px;font-size:10px;padding:4px 9px}.toast-message{bottom:48px}.side-link.active::before{display:none}.brand-credit{font-size:9px}}
+@media print{.wm-tile{display:block!important;opacity:.07!important;filter:invert(1)}.wm-corner,.skip-link{display:none!important}.wm-plate{display:block!important;border-color:#bbb!important}.wm-plate span,.wm-plate strong{color:#222!important}.page-heading h1{color:#111!important;-webkit-text-fill-color:#111}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side-link:not(.active):hover,.metric-card:hover,.case-dossier:hover{transform:none}}

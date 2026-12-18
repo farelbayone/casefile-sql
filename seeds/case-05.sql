@@ -1,0 +1,10 @@
+CREATE TABLE accounts(id INTEGER PRIMARY KEY,username TEXT,department_id INTEGER, FOREIGN KEY(department_id) REFERENCES departments(id));
+ CREATE TABLE sessions(id INTEGER PRIMARY KEY,account_id INTEGER,started_at TEXT,ip TEXT, FOREIGN KEY(account_id) REFERENCES accounts(id));
+ CREATE TABLE file_events(id INTEGER PRIMARY KEY,account_id INTEGER,device_id INTEGER,action TEXT,event_time TEXT,file_path TEXT, FOREIGN KEY(account_id) REFERENCES accounts(id), FOREIGN KEY(device_id) REFERENCES devices(id));
+ CREATE TABLE devices(id INTEGER PRIMARY KEY,device_name TEXT,site TEXT);
+ CREATE TABLE departments(id INTEGER PRIMARY KEY,name TEXT);
+ INSERT INTO departments VALUES(1,'Archives'),(2,'Engineering');
+ INSERT INTO accounts VALUES(1,'svc_archive',1),(2,'raka.p',2),(3,'nadia.p',1);
+ INSERT INTO devices VALUES(1,'ARCHIVE-NODE-04','Data Center'),(2,'LAPTOP-RP','HQ');
+ INSERT INTO sessions VALUES(1,1,'2026-07-22 22:30:00','10.1.0.4'),(2,2,'2026-07-22 09:00:00','10.1.0.8'),(3,1,'2026-07-22 23:30:00','10.1.0.4');
+ INSERT INTO file_events VALUES(1,1,1,'WRITE','2026-07-22 22:47:02','/archive/case-44.db'),(2,1,1,'WRITE','2026-07-22 23:48:31','/archive/case-44.db'),(3,2,2,'READ','2026-07-22 23:10:00','/docs/handbook.pdf'),(4,3,1,'READ','2026-07-22 21:55:00','/archive/index.csv');
